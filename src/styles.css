@@ -1,0 +1,120 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-swatch-cobalt: oklch(0.62 0.19 259);
+  --color-swatch-mint: oklch(0.7 0.15 163);
+  --color-swatch-violet: oklch(0.6 0.22 293);
+  --color-swatch-amber: oklch(0.77 0.16 70);
+}
+
+:root {
+  --radius: 0.875rem;
+  --primary: oklch(0.62 0.19 259);
+  --background: oklch(0.16 0.02 265);
+  --foreground: oklch(0.96 0.01 260);
+  --card: oklch(0.21 0.025 265);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.2 0.025 265);
+  --popover-foreground: var(--foreground);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.25 0.025 265);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.25 0.02 265);
+  --muted-foreground: oklch(0.7 0.025 260);
+  --accent: color-mix(in oklab, var(--primary) 18%, transparent);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.64 0.2 22);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.72 0.16 160);
+  --glass: oklch(1 0 0 / 4%);
+  --glass-border: oklch(1 0 0 / 10%);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--primary);
+  --glow: 0 0 0 1px color-mix(in oklab, var(--primary) 50%, transparent),
+    0 10px 40px -10px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+[data-theme="mint"] { --primary: oklch(0.7 0.15 163); }
+[data-theme="violet"] { --primary: oklch(0.6 0.22 293); }
+[data-theme="amber"] { --primary: oklch(0.77 0.16 70); --primary-foreground: oklch(0.18 0.02 265); }
+
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-xl);
+}
+@utility glow {
+  box-shadow: var(--glow);
+}
+@utility aura {
+  background: radial-gradient(60% 60% at 50% 0%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 70%);
+}
+@utility shake {
+  animation: cq-shake 0.4s ease;
+}
+@utility pulse-ok {
+  animation: cq-pulse 0.7s ease;
+}
+
+@keyframes cq-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+@keyframes cq-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 60%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+@keyframes cq-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility ticker {
+  animation: cq-ticker 30s linear infinite;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    background-image: radial-gradient(80% 50% at 50% -10%, color-mix(in oklab, var(--primary) 14%, transparent), transparent);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+}
